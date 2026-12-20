@@ -1,0 +1,43 @@
+
+import os
+from dotenv import load_dotenv
+from google import genai
+
+# Load the API key
+load_dotenv()
+
+api_key = os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    print("Error: API key not found. Check your .env file.")
+    exit()
+
+# Connect to Gemini
+client = genai.Client(api_key=api_key)
+
+print("Welcome to Nova AI!")
+print("Type 'bye' to exit.")
+
+while True:
+    question = input("\nYou: ").strip()
+
+    if question.lower() == "bye":
+        print("Nova: Goodbye!")
+        break
+
+    if not question:
+        print("Nova: Please enter a question.")
+        continue
+
+    try:
+        print("Nova is thinking...")
+
+        response = client.models.generate_content(
+            model="gemini-3.8-flash",
+            contents=question
+        )
+
+        print("\nNova:", response.text)
+
+    except Exception as error:
+        print("\nAPI Error:", error)
